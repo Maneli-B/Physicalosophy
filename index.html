@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physicalosophy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --space: #04060c;
+  --deep: #0a1630;
+  --glow: #8fb2ff;
+  --ember: #c93a1c;
+  --ember-text: #ff7a5c;
+  --text: #e9eaf0;
+  --muted: #98a2b8;
+  --line: rgba(143, 178, 255, 0.24);
+  --panel: rgba(12, 22, 48, 0.66);
+  --head: "Josefin Sans", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: dark; }
+body { margin: 0; background: var(--space); color: var(--text); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
+
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 34rem; padding: 3rem 1.25rem 2.5rem;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+  background:
+    radial-gradient(ellipse 36% 20% at 50% 64%, rgba(255, 196, 150, 0.6), rgba(232, 80, 47, 0.3) 42%, transparent 72%),
+    radial-gradient(ellipse 72% 38% at 50% 64%, rgba(59, 111, 224, 0.55), rgba(122, 63, 208, 0.3) 55%, transparent 80%),
+    radial-gradient(ellipse 100% 60% at 50% 100%, var(--deep), transparent 72%),
+    var(--space);
+}
+.hero::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 64%;
+  width: 78%; height: 26%; border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  border: 2px solid rgba(170, 196, 255, 0.35);
+  box-shadow: 0 0 44px rgba(90, 130, 255, 0.35), inset 0 0 44px rgba(122, 63, 208, 0.3);
+}
+#stars { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.hero h1 {
+  margin: 0; font-family: var(--head); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.7rem, 7.2vw, 5rem); letter-spacing: 0.14em; line-height: 1.05;
+  color: #fff; text-shadow: 0 0 32px rgba(143, 178, 255, 0.55);
+}
+.hero h1 a { text-decoration: none; }
+.sub { margin: 1rem 0 0; font-style: italic; font-size: clamp(1rem, 2.6vw, 1.35rem); color: #d7def0; }
+.tag { margin: 0 0 1.25rem; font-family: var(--head); font-weight: 700; font-size: clamp(1.1rem, 3.4vw, 1.7rem); letter-spacing: 0.3em; text-transform: uppercase; color: var(--ember-text); }
+.hero.compact { min-height: 12rem; padding-top: 2rem; padding-bottom: 1.5rem; }
+.hero.compact .hero-bottom, .hero.compact .sub { display: none; }
+
+.wrap { max-width: 54rem; margin: 0 auto; padding: 2rem 1.25rem 0; }
+button { font: inherit; font-family: var(--head); font-weight: 600; cursor: pointer; border-radius: 4px; }
+.hero button, .primary { color: #fff; background: var(--ember); border: 2px solid var(--ember); padding: 0.55rem 1.3rem; font-size: 1rem; }
+.hero button:hover, .primary:hover { background: #e2502f; border-color: #e2502f; }
+input, select, textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--text);
+  background: rgba(4, 6, 12, 0.75); border: 1px solid var(--line); border-radius: 4px; padding: 0.55rem 0.75rem;
+}
+textarea { resize: vertical; }
+#search { margin-bottom: 1rem; }
+.compose { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.9rem 1rem; margin-bottom: 2rem; }
+.compose summary { cursor: pointer; font-family: var(--head); font-weight: 700; font-size: 1.1rem; }
+.stack { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.stack label { display: grid; gap: 0.3rem; font-family: var(--head); font-weight: 600; color: var(--glow); }
+.row-act { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.msg { color: var(--muted); font-size: 0.95rem; }
+
+.board { margin-bottom: 2.25rem; }
+.board h2 { margin: 0 0 0.75rem; font-family: var(--head); font-weight: 700; font-size: 1.35rem; color: var(--glow); }
+.board ul { list-style: none; margin: 0; padding: 0; }
+.row { display: block; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 0.5rem; }
+.row:hover { border-color: var(--glow); }
+.r-title { display: block; }
+.r-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.25rem; font-size: 0.9rem; color: var(--muted); }
+
+.back { display: inline-block; margin-bottom: 1rem; color: var(--glow); }
+.crumb { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.95rem; }
+.t-title { margin: 0 0 1.25rem; font-family: var(--head); font-weight: 700; font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.25; }
+.post { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.9rem 1rem; margin-bottom: 0.75rem; }
+.post.op { border-left: 4px solid var(--ember); }
+.p-head { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; margin-bottom: 0.4rem; }
+.p-name { font-family: var(--head); font-weight: 700; }
+.p-time { font-size: 0.85rem; color: var(--muted); }
+.p-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.p-note { margin: 0; color: var(--muted); font-style: italic; }
+.rcount { margin: 1.5rem 0 0.75rem; font-family: var(--head); font-weight: 700; font-size: 1.15rem; }
+.del { margin-top: 0.4rem; padding: 0; font-size: 0.85rem; color: var(--muted); background: none; border: 0; text-decoration: underline; }
+.del:hover { color: var(--ember-text); }
+.reply { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.reply h3 { margin: 0; font-family: var(--head); font-size: 1.15rem; }
+.empty { color: var(--muted); }
+.foot { padding-bottom: 3rem; margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero-top">
+    <h1><a href="#/">Physicalosophy</a></h1>
+    <p class="sub">A forum for the questions physics leaves open</p>
+  </div>
+  <div class="hero-bottom">
+    <p class="tag">Ask, argue, answer</p>
+    <button type="button" id="startBtn">Start a thread</button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="homeTop">
+    <input type="search" id="search" placeholder="Search threads" aria-label="Search threads">
+    <details class="compose" id="compose">
+      <summary>Start a new thread</summary>
+      <form id="newForm" class="stack">
+        <label>Board <select id="board"></select></label>
+        <label>Your question <textarea id="title" rows="2" maxlength="200" placeholder="Ask something nobody has fully answered yet"></textarea></label>
+        <label>Your thoughts, optional <textarea id="body" rows="3" maxlength="800"></textarea></label>
+        <label>Name, optional <input id="name" type="text" maxlength="24" autocomplete="nickname"></label>
+        <div class="row-act"><button type="submit" class="primary">Post thread</button><span class="msg" id="newMsg" aria-live="polite"></span></div>
+      </form>
+    </details>
+  </div>
+  <div id="app"><noscript><p>This page needs JavaScript to show the forum.</p></noscript></div>
+  <form id="replyForm" class="stack reply" hidden>
+    <h3>Add a reply</h3>
+    <label>Your reply <textarea id="rtext" rows="4" maxlength="1000"></textarea></label>
+    <label>Name, optional <input id="rname" type="text" maxlength="24" autocomplete="nickname"></label>
+    <div class="row-act"><button type="submit" class="primary">Post reply</button><span class="msg" id="replyMsg" aria-live="polite"></span></div>
+  </form>
+</main>
+<footer class="wrap foot">This forum runs in your browser. Threads and replies you post are saved on this device only.</footer>
+<script>
+(function () {
+"use strict";
+var SECTIONS = [
+  { title: "Relativity and light", items: [
+    "If the speed of light were only 10 meters per second, what would everyday life look like?",
+    "When two observers measure an object differently, how much is a real effect and how much is an optical illusion from light taking time to arrive?",
+    "Observers can disagree about which events are simultaneous. Does that mean we are just slicing one fixed history of the object in different ways?"
+  ]},
+  { title: "Spacetime and time", items: [
+    "What does it mean for spacetime to bend, and why do we call that gravity?",
+    "What is the physical nature of time? Is it a real dimension, or only a measure of change?",
+    "If another universe had the same physics but different beings, would they invent the same idea of time?",
+    "Do the past, present and future all exist at once, or is there a single growing timeline, or many timelines?",
+    "What is the smallest possible unit of time, and is time itself made of tiny chunks?"
+  ]},
+  { title: "Matter, energy and mass", items: [
+    "If mass and energy are the same thing, can a photon turn into matter? How does that work?",
+    "Most of a proton's mass comes from energy rather than from the Higgs field. Does that mean most of our mass is trapped energy?",
+    "Light and matter interact through charge, but how do they differ, for example in how many can share one state?",
+    "Why do force carriers have whole-number spin while matter particles have half-integer spin?"
+  ]},
+  { title: "Gravity, quantum mechanics and string theory", items: [
+    "Is gravity a particle, a property of a particle, or just the curvature of spacetime? If gravitons exist, do they gravitate too?",
+    "In Schrödinger's cat, what counts as a measurement? If the box were clear, would anything change?",
+    "In string theory, what causes strings to vibrate, and where does the energy come from?",
+    "What created the strings in the first place?",
+    "How can extra dimensions exist if we cannot see them, and how could we ever test for them?"
+  ]},
+  { title: "Big questions", items: [
+    "Does the Big Bang describe only our universe? How would other universes, if they exist, differ from galaxies or solar systems?",
+    "If physics cannot say what is underneath the strings or what came before the Big Bang, does that say anything about philosophical questions such as the existence of God?"
+  ]},
+  { title: "Space, existence and time travel", items: [
+    "What is space actually made of, and is it made of the same stuff as matter and the things that happen inside it?",
+    "If strings have to exist inside space, how can strings also be what space is built from?",
+    "Could space emerge from quantum entanglement, and how would that work?",
+    "If there were no speed limit for cause and effect, would time still exist? Could all of history collapse into one instant with no before or after?",
+    "If time is a measure of change, wasn't there already change before the Big Bang? Doesn't going from nothing to something count as a change?",
+    "Is time infinite in both directions, or does it have a start and an end?",
+    "How does the block universe differ from a world where past, present and future are stacked into a single zero-dimensional point?",
+    "Time zones are only a human convention, so does crossing one have any real effect on time? What is the only real way to travel to the future?",
+    "In a fictional time loop like the Time-Turner, is a self-consistent timeline the only version that fits physics?",
+    "If the brain works by predicting what comes next, how different is that from how an AI learns? Could an AI ever have real experience?",
+    "Does Gamp's Law of Elemental Transfiguration in Harry Potter work like conservation of mass and energy? Which real physics rules would magic have to break?"
+  ]}
+];
+
+var KEY_THREADS = "physicalosophy-threads";
+var KEY_REPLIES = "physicalosophy-replies";
+var KEY_NAME = "physicalosophy-name";
+function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v || d; } catch (e) { return d; } }
+function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function $(id) { return document.getElementById(id); }
+
+var mineThreads = load(KEY_THREADS, []); if (!Array.isArray(mineThreads)) mineThreads = [];
+var replies = load(KEY_REPLIES, {}); if (typeof replies !== "object") replies = {};
+var myName = load(KEY_NAME, ""); if (typeof myName !== "string") myName = "";
+
+var seeds = [];
+var n = 0;
+SECTIONS.forEach(function (g, bi) {
+  g.items.forEach(function (t) { n += 1; seeds.push({ id: "s" + n, board: bi, title: t, body: "", name: "", time: 0, seed: true }); });
+});
+function allThreads() { return mineThreads.concat(seeds); }
+function find(id) { var a = allThreads(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+function repliesOf(id) { return Array.isArray(replies[id]) ? replies[id] : []; }
+function fmt(t) { return new Date(t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+function plural(c) { return c === 0 ? "No replies yet" : c === 1 ? "1 reply" : c + " replies"; }
+function who(t) { return t.seed ? "Starter question" : "by " + t.name + ", " + fmt(t.time); }
+
+var app = $("app"), hero = $("hero"), canvas = $("stars"), homeTop = $("homeTop");
+var replyForm = $("replyForm"), search = $("search"), compose = $("compose");
+
+SECTIONS.forEach(function (g, i) {
+  var o = document.createElement("option");
+  o.value = i; o.textContent = g.title;
+  $("board").appendChild(o);
+});
+
+function drawStars() {
+  var w = hero.clientWidth, h = hero.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  var ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var count = Math.round(w * h / 2400);
+  for (var i = 0; i < count; i++) {
+    var r = rnd();
+    ctx.fillStyle = r > 0.92 ? "#ffd9b8" : r > 0.7 ? "#bcd0ff" : "#ffffff";
+    ctx.globalAlpha = 0.25 + rnd() * 0.75;
+    ctx.beginPath();
+    ctx.arc(rnd() * w, rnd() * h, 0.4 + rnd() * rnd() * 1.4, 0, 6.2832);
+    ctx.fill();
+  }
+}
+var resizeTimer;
+window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawStars, 150); });
+
+function renderHome() {
+  hero.classList.remove("compact");
+  homeTop.hidden = false;
+  replyForm.hidden = true;
+  app.textContent = "";
+  var term = norm(search.value);
+  var all = allThreads();
+  SECTIONS.forEach(function (g, bi) {
+    var list = all.filter(function (t) { return t.board === bi && (!term || norm(t.title + " " + t.body).indexOf(term) !== -1); });
+    if (!list.length) return;
+    var sec = el("section", "board");
+    sec.appendChild(el("h2", null, g.title));
+    var ul = el("ul");
+    list.forEach(function (t) {
+      var li = el("li");
+      var a = el("a", "row");
+      a.href = "#/t/" + t.id;
+      a.appendChild(el("span", "r-title", t.title));
+      var meta = el("span", "r-meta");
+      meta.appendChild(el("span", null, who(t)));
+      meta.appendChild(el("span", null, plural(repliesOf(t.id).length)));
+      a.appendChild(meta);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    app.appendChild(sec);
+  });
+  if (!app.firstChild) app.appendChild(el("p", "empty", "No threads match that search."));
+}
+
+function renderThread(id) {
+  var t = find(id);
+  if (!t) { location.hash = "#/"; return; }
+  hero.classList.add("compact");
+  homeTop.hidden = true;
+  replyForm.hidden = false;
+  replyForm.dataset.id = id;
+  $("rname").value = myName;
+  app.textContent = "";
+  var back = el("a", "back", "\u2190 All threads");
+  back.href = "#/";
+  app.appendChild(back);
+  app.appendChild(el("p", "crumb", SECTIONS[t.board].title));
+  app.appendChild(el("h2", "t-title", t.title));
+  var op = el("div", "post op");
+  var head = el("div", "p-head");
+  head.appendChild(el("span", "p-name", t.seed ? "Starter question" : t.name));
+  if (!t.seed) head.appendChild(el("span", "p-time", fmt(t.time)));
+  op.appendChild(head);
+  if (t.seed) op.appendChild(el("p", "p-note", "Nobody has answered this yet. Share what you think, or what you would ask a physicist."));
+  else if (t.body) op.appendChild(el("p", "p-body", t.body));
+  if (!t.seed) {
+    var dt = el("button", "del", "Delete thread");
+    dt.type = "button";
+    dt.addEventListener("click", function () {
+      mineThreads = mineThreads.filter(function (x) { return x.id !== id; });
+      delete replies[id];
+      store(KEY_THREADS, mineThreads);
+      store(KEY_REPLIES, replies);
+      location.hash = "#/";
+    });
+    op.appendChild(dt);
+  }
+  app.appendChild(op);
+  var rs = repliesOf(id);
+  app.appendChild(el("h3", "rcount", plural(rs.length)));
+  rs.forEach(function (r, i) {
+    var card = el("div", "post");
+    var h = el("div", "p-head");
+    h.appendChild(el("span", "p-name", r.name));
+    h.appendChild(el("span", "p-time", fmt(r.time)));
+    card.appendChild(h);
+    card.appendChild(el("p", "p-body", r.text));
+    var d = el("button", "del", "Delete reply");
+    d.type = "button";
+    d.addEventListener("click", function () {
+      replies[id].splice(i, 1);
+      store(KEY_REPLIES, replies);
+      renderThread(id);
+    });
+    card.appendChild(d);
+    app.appendChild(card);
+  });
+}
+
+function route() {
+  var m = /^#\/t\/([A-Za-z0-9]+)$/.exec(location.hash);
+  if (m) renderThread(m[1]); else renderHome();
+  window.scrollTo(0, 0);
+  drawStars();
+}
+window.addEventListener("hashchange", route);
+search.addEventListener("input", renderHome);
+
+$("startBtn").addEventListener("click", function () {
+  compose.open = true;
+  compose.scrollIntoView({ block: "start" });
+  $("title").focus();
+});
+
+$("newForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var msg = $("newMsg");
+  var title = $("title").value.replace(/\s+/g, " ").trim();
+  var key = norm(title);
+  if (title.length < 10 || !key) { msg.textContent = "Write a full question, at least 10 characters."; return; }
+  if (allThreads().some(function (t) { return norm(t.title) === key; })) { msg.textContent = "That question is already on the forum. Find it with search."; return; }
+  var name = $("name").value.replace(/\s+/g, " ").trim();
+  if (name) { myName = name; store(KEY_NAME, myName); }
+  var t = { id: "u" + Date.now(), board: +$("board").value, title: title, body: $("body").value.trim(), name: name || "Anonymous", time: Date.now() };
+  mineThreads.unshift(t);
+  store(KEY_THREADS, mineThreads);
+  $("title").value = ""; $("body").value = ""; msg.textContent = "";
+  compose.open = false;
+  location.hash = "#/t/" + t.id;
+});
+
+replyForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var id = replyForm.dataset.id;
+  var msg = $("replyMsg");
+  var text = $("rtext").value.trim();
+  if (text.length < 2) { msg.textContent = "Write a reply first."; return; }
+  var name = $("rname").value.replace(/\s+/g, " ").trim();
+  if (name) { myName = name; store(KEY_NAME, myName); }
+  if (!Array.isArray(replies[id])) replies[id] = [];
+  replies[id].push({ name: name || "Anonymous", text: text, time: Date.now() });
+  store(KEY_REPLIES, replies);
+  $("rtext").value = "";
+  renderThread(id);
+  $("replyMsg").textContent = "Reply posted.";
+});
+
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawStars);
+route();
+})();
+</script>
+</body>
+</html>
